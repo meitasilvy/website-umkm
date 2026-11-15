@@ -3,7 +3,7 @@
 const produkUmkm = [
   { nama: "Risol Ayam Suwir", kategori: "Asin", harga: 4000, stok: 12, unggulan: true },
   { nama: "Risol Mayo", kategori: "Asin", harga: 3000, stok: 4, unggulan: true },
-  { nama: "Risol Matcha", kategori: "Manis", harga: 3000, stok: 8, unggulan: false },
+  { nama: "Risol Matcha keju", kategori: "Manis", harga: 3000, stok: 8, unggulan: false },
   { nama: "Risol Coklat Keju", kategori: "Manis", harga: 3000, stok: 0, unggulan: false }
 ];
 
@@ -58,30 +58,119 @@ function labelKategori(kategori) {
   }
 }
 
-function renderProduk() {
-  const grid = document.querySelector("#produk-dinamis");
-  const ringkasan = document.querySelector("#produk-ringkasan");
-  const unggulan = document.querySelector("#produk-unggulan");
+function buatElemenProduk(produk) {
+  const card = document.createElement("article");
+  card.classList.add("product-card");
 
-  if (!grid || !ringkasan || !unggulan) {
-    console.warn("Target render produk belum lengkap.");
+  const title = document.createElement("h3");
+  title.textContent = produk.nama;
+
+  const category = document.createElement("p");
+  category.classList.add("category-note");
+  category.textContent = produk.kategori;
+
+  const price = document.createElement("p");
+  price.classList.add("price");
+  price.textContent = formatRupiah(produk.harga);
+
+  const stock = document.createElement("span");
+  const status = statusStok(produk.stok);
+  stock.classList.add("stock-badge");
+
+  if (status.className) {
+    stock.classList.add(status.className);
+  }
+
+  stock.textContent = status.label;
+
+  card.append(title, category, price, stock);
+
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.textContent = "Sembunyikan";
+  removeButton.classList.add("ghost-button");
+
+  removeButton.addEventListener("click", () => {
+    card.remove();
+    produkStatus.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
+  });
+
+  card.append(removeButton);
+
+  return card;
+}
+
+function buatEmptyState(kategori) {
+  const empty = document.createElement("p");
+  empty.classList.add("empty-state");
+  empty.textContent = `Belum ada produk pada kategori ${kategori}.`;
+  return empty;
+}
+
+const produkGrid = document.querySelector("#produk-dinamis");
+const produkStatus = document.querySelector("#produk-ringkasan");
+const tombolFilter = document.querySelectorAll("[data-filter]");
+const tombolFilterStok = document.querySelectorAll("[data-stock-filter]");
+
+let stokAktif = "Semua";
+let kategoriAktif = "Semua";
+
+function renderProduk(kategoriAktif = "Semua") {
+  if (!produkGrid || !produkStatus) {
+    console.warn("Target render produk tidak ditemukan.");
     return;
   }
 
-  const produkTersedia = produkUmkm.filter((produk) => produk.stok > 0);
-  const produkUnggulan = produkUmkm.find((produk) => produk.unggulan === true);
-  const markupProduk = produkTersedia.map(buatKartuProduk).join("");
+  const produkTampil = produkUmkm.filter((produk) => {
+    const cocokKategori = kategoriAktif === "Semua" ||
+      produk.kategori === kategoriAktif;
 
-  grid.innerHTML = markupProduk;
-  ringkasan.textContent = `${produkTersedia.length} produk tersedia dari ${produkUmkm.length} data.`;
-  unggulan.textContent = produkUnggulan
-    ? `Produk unggulan: ${produkUnggulan.nama}`
-    : "Belum ada produk unggulan.";
+    const cocokStok = stokAktif === "Semua" ||
+      statusStok(produk.stok).label === stokAktif;
 
-  console.table(produkUmkm);
+    return cocokKategori && cocokStok;
+  });
+
+  produkGrid.replaceChildren();
+
+  produkStatus.textContent =
+    `Kategori ${kategoriAktif} menampilkan ${produkTampil.length} produk dari ${produkUmkm.length} total produk.`;
+
+  if (produkTampil.length === 0) {
+    produkGrid.append(buatEmptyState(kategoriAktif));
+    return;
+  }
+
+  produkTampil.forEach((produk) => {
+    produkGrid.append(buatElemenProduk(produk));
+  });
 }
 
-document.addEventListener("DOMContentLoaded", renderProduk);
+renderProduk();
+
+tombolFilter.forEach((tombol) => {
+  tombol.addEventListener("click", (event) => {
+    const tombolAktif = event.currentTarget;
+    kategoriAktif = tombolAktif.dataset.filter;
+
+    tombolFilter.forEach((item) => item.classList.remove("is-active"));
+    tombolAktif.classList.add("is-active");
+
+    renderProduk(kategoriAktif);
+  });
+});
+
+tombolFilterStok.forEach((tombol) => {
+  tombol.addEventListener("click", (event) => {
+    const tombolAktif = event.currentTarget;
+    stokAktif = tombolAktif.dataset.stockFilter;
+
+    tombolFilterStok.forEach((item) => item.classList.remove("is-active"));
+    tombolAktif.classList.add("is-active");
+
+    renderProduk(kategoriAktif);
+  });
+});
 
 function hitungKategori() {
   const ringkasanKategori = {};

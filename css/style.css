@@ -534,7 +534,6 @@ audio {
   color: #991b1b;
 }
 
-/* Hamburger menu */
 #menuButton {
   display: none;
 }
@@ -562,4 +561,44 @@ audio {
 #produk-unggulan {
   font-weight: 700;
   color: var(--color-primary, #6f3b1f);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.filter-button {
+  border: 1px solid #e5c9a8;
+  border-radius: 999px;
+  background: #fffaf2;
+  color: #654321;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.filter-button:hover,
+.filter-button:focus-visible {
+  border-color: #c87532;
+  outline: 3px solid rgb(200 117 50 / 20%);
+  outline-offset: 2px;
+}
+
+.filter-button.is-active {
+  background: #a95124;
+  border-color: #a95124;
+  color: #ffffff;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  border: 1px dashed #d6ad82;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #fffaf2;
+  color: #80552f;
 }
