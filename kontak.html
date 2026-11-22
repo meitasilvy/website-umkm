@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Risol Gurih - Website UMKM</title>
-  
+
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/form.js" defer></script>
     <script src="js/app.js" defer></script>
@@ -32,7 +32,7 @@
 
       <p>Silakan kirim pertanyaan tentang produk, pesanan, atau kerja sama.</p>
 
-      <form id="form-kontak" action="#" method="post">
+      <form id="form-kontak" action="#" method="post" novalidate>
         <div class="field">
           <label for="nama">Nama lengkap</label>
           <input
@@ -42,7 +42,9 @@
             autocomplete="name"
             required
             minlength="3"
+            aria-describedby="nama-error"
           />
+          <p id="nama-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
@@ -53,32 +55,46 @@
             type="email"
             autocomplete="email"
             required
+            aria-describedby="email-error"
           />
+          <p id="email-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
           <label for="no-telp">Nomor Telepon</label>
-          <small>Gunakan nomor WhatsApp yang aktif</small>
+          <small id="no-telp-help">
+            Gunakan nomor WhatsApp yang aktif. Contoh: 081234567890
+          </small>
           <input
             id="no-telp"
             name="no-telp"
             type="tel"
             autocomplete="tel"
+            pattern="08[0-9]{8,11}"
+            title="Nomor harus diawali 08 dan terdiri dari 10-13 digit."
+            aria-describedby="no-telp-help no-telp-error"
           />
+          <p id="no-telp-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
           <label for="paket">Varian yang diminati</label>
-          <select id="paket" name="paket" required>
+          <select
+            id="paket"
+            name="paket"
+            required
+            aria-describedby="paket-error"
+          >
             <option value="">Pilih varian</option>
             <option value="risol-ayam">Risol Ayam</option>
             <option value="risol-mayo">Risol Mayo</option>
             <option value="risol-coklat">Risol Coklat</option>
             <option value="risol-matcha">Risol Matcha</option>
           </select>
+          <p id="paket-error" class="field-error" aria-live="polite"></p>
         </div>
 
-        <fieldset>
+        <fieldset aria-describedby="topik-error">
           <legend>Topik pertanyaan</legend>
 
           <label>
@@ -96,8 +112,9 @@
             Kerja sama
           </label>
         </fieldset>
+        <p id="topik-error" class="field-error" aria-live="polite"></p>
 
-        <fieldset>
+        <fieldset aria-describedby="waktu-error">
           <legend>Waktu yang diinginkan untuk dihubungi</legend>
 
           <label>
@@ -115,6 +132,7 @@
             Sore (14.00-18.00)
           </label>
         </fieldset>
+        <p id="waktu-error" class="field-error" aria-live="polite"></p>
 
         <div class="field">
           <label for="pesan">Pesan</label>
@@ -123,13 +141,31 @@
             name="pesan"
             rows="5"
             required
-            minlength="10"
+            minlength="20"
+            aria-describedby="pesan-error"
           ></textarea>
+          <p id="pesan-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label>
+            <input
+              type="checkbox"
+              id="setuju"
+              name="setuju"
+              required
+              aria-describedby="setuju-error"
+            />
+            Saya menyetujui data yang diisi ditampilkan pada preview.
+          </label>
+          <p id="setuju-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="form-actions">
           <button type="submit">Tampilkan Preview</button>
         </div>
+
+        <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
       </form>
 
       <section aria-labelledby="preview-title">
