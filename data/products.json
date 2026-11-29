@@ -1,0 +1,38 @@
+[
+  {
+    "id": "risol-ayam-suwir",
+    "name": "Risol Ayam Suwir",
+    "category": "Asin",
+    "price": 4000,
+    "stock": 12,
+    "featured": true,
+    "description": "Risol dengan isian ayam suwir."
+  },
+  {
+    "id": "risol-mayo",
+    "name": "Risol Mayo",
+    "category": "Asin",
+    "price": 3000,
+    "stock": 4,
+    "featured": true,
+    "description": "Risol dengan isian mayo."
+  },
+  {
+    "id": "risol-matcha-keju",
+    "name": "Risol Matcha keju",
+    "category": "Manis",
+    "price": 3000,
+    "stock": 8,
+    "featured": false,
+    "description": "Risol dengan rasa matcha dan keju."
+  },
+  {
+    "id": "risol-coklat-keju",
+    "name": "Risol Coklat Keju",
+    "category": "Manis",
+    "price": 3000,
+    "stock": 0,
+    "featured": false,
+    "description": "Risol dengan isian coklat dan keju."
+  }
+]

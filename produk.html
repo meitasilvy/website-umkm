@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
   <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk Risol Gurih - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
   </head>
 
   <body>
@@ -44,12 +45,9 @@
         <div class="section-header">
           <p class="eyebrow">katalog produk</p>
           <h2 id="produk-dinamis-title">Produk dari Data Lokal</h2>
-          <p id="produk-ringkasan">
-            Data produk akan dimuat melalui JavaScript.
-          </p>
-          <p id="produk-unggulan">
-            Produk unggulan akan ditentukan melalui JavaScript.
-          </p>
+          <p id="catalog-status" class="catalog-status" aria-live="polite">Produk belum dimuat.</p>
+          <p id="produk-ringkasan">Menunggu data produk.</p>
+          <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
         </div>
 
         <div class="filter-bar" aria-label="Filter kategori produk">
