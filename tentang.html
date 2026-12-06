@@ -4,8 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tentang Risol Gurih - Website UMKM</title>
+
+    <!-- CSS dan JavaScript -->
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/app.js" defer></script>
+    <script src="js/script.js" defer></script>
   </head>
 
   <body>
@@ -13,11 +16,22 @@
       Lewati ke konten utama
     </a>
 
+    <!-- Navigasi utama -->
     <header class="site-header">
       <nav class="nav" aria-label="Navigasi utama">
-        <a class="brand" href="index.html">Risol Gurih</a>
+        <a class="brand" href="index.html">🥟 Risol Gurih</a>
 
-        <ul>
+        <button
+          id="menuButton"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-controls="navMenu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <ul id="navMenu">
           <li><a href="index.html">Beranda</a></li>
           <li>
             <a aria-current="page" href="tentang.html">
@@ -31,6 +45,7 @@
       </nav>
     </header>
 
+    <!-- Konten utama -->
     <main id="konten" class="page">
       <section class="tentang-grid" aria-labelledby="tentang-title">
         <div class="tentang-content">
@@ -57,6 +72,7 @@
         </div>
       </section>
 
+      <!-- Nilai usaha -->
       <section aria-labelledby="nilai-title">
         <h2 id="nilai-title">Nilai yang Kami Bawa</h2>
 
@@ -67,6 +83,7 @@
         </ul>
       </section>
 
+      <!-- Informasi pemilik -->
       <section aria-labelledby="owner-title">
         <h2 id="owner-title">Owner</h2>
 
@@ -84,6 +101,7 @@
       </section>
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer">
       <p>
         &copy; by Meylicious. Data pada halaman ini bersifat dummy.

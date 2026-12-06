@@ -1,15 +1,28 @@
+"use strict";
+
+// Tombol Promo
 const promoButton = document.querySelector("#promoButton");
 
-promoButton.addEventListener("click", () => {
+if (promoButton) {
+  promoButton.addEventListener("click", () => {
     promoButton.textContent = "Promo: Beli 2 gratis 1!";
 
     console.log("Promo Risol Gurih berhasil ditampilkan.");
-});
+  });
+}
 
-// Hamburger menu
+// Hamburger Menu
 const menuButton = document.querySelector("#menuButton");
 const navMenu = document.querySelector("#navMenu");
 
-menuButton.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
-});
+if (menuButton && navMenu) {
+  menuButton.addEventListener("click", () => {
+    const menuTerbuka = navMenu.classList.toggle("active");
+
+    menuButton.setAttribute("aria-expanded", menuTerbuka);
+    menuButton.setAttribute(
+      "aria-label",
+      menuTerbuka ? "Tutup menu navigasi" : "Buka menu navigasi"
+    );
+  });
+}

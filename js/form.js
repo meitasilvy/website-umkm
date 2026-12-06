@@ -11,6 +11,7 @@ const waktuInputs = document.querySelectorAll('input[name="waktu"]');
 
 console.log(fields);
 
+// Memeriksa pesan kesalahan setiap input
 function getFieldError(field) {
   const validity = field.validity;
 
@@ -22,6 +23,7 @@ function getFieldError(field) {
   return "";
 }
 
+// Menampilkan pesan kesalahan pada form
 function tampilkanError(field, pesan) {
   const error = document.querySelector(`#${field.id}-error`);
   field.setCustomValidity(pesan);
@@ -32,6 +34,7 @@ function tampilkanError(field, pesan) {
   }
 }
 
+// Memvalidasi setiap input
 function validasiField(field) {
   field.setCustomValidity("");
   const pesan = getFieldError(field);
@@ -39,6 +42,7 @@ function validasiField(field) {
   return pesan === "";
 }
 
+// Menampilkan ringkasan data yang diisi
 function tampilkanPreview() {
   const data = new FormData(form);
   preview.textContent = [
@@ -55,6 +59,7 @@ function tampilkanPreview() {
   formFeedback.classList.add("success");
 }
 
+// Menyimpan preferensi kontak ke localStorage
 const STORAGE_KEY = "risol-gurih-preferensi-kontak";
 
 function simpanPreferensi() {
@@ -68,6 +73,7 @@ function simpanPreferensi() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(preferensi));
 }
 
+// Memuat kembali preferensi yang tersimpan
 function muatPreferensi() {
   try {
     const tersimpan = localStorage.getItem(STORAGE_KEY);
@@ -75,9 +81,11 @@ function muatPreferensi() {
 
     const preferensi = JSON.parse(tersimpan);
     document.querySelector("#paket").value = preferensi.paket ?? "";
+
     const topik = document.querySelector(
       `input[name="topik"][value="${preferensi.topik}"]`
     );
+
     if (topik) topik.checked = true;
   } catch (error) {
     console.warn("Preferensi tidak valid.", error);
@@ -85,6 +93,7 @@ function muatPreferensi() {
   }
 }
 
+// Memproses pengiriman form
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -99,8 +108,9 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
- simpanPreferensi();
- tampilkanPreview();
+  simpanPreferensi();
+  tampilkanPreview();
 });
 
+// Memuat preferensi saat halaman dibuka
 muatPreferensi();

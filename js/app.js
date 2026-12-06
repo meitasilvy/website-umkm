@@ -1,5 +1,6 @@
 "use strict";
 
+// Data produk UMKM
 const produkUmkm = [
   { nama: "Risol Ayam Suwir", kategori: "Asin", harga: 4000, stok: 12, unggulan: true },
   { nama: "Risol Mayo", kategori: "Asin", harga: 3000, stok: 4, unggulan: true },
@@ -7,11 +8,13 @@ const produkUmkm = [
   { nama: "Risol Coklat Keju", kategori: "Manis", harga: 3000, stok: 0, unggulan: false }
 ];
 
+// Menampilkan data produk di Console
 produkUmkm.forEach((produk) => {
   console.log("Debug produk:", produk.nama, "stok:", produk.stok);
 });
 console.table(produkUmkm);
 
+// Mengubah angka menjadi format Rupiah
 function formatRupiah(nilai) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -22,6 +25,7 @@ function formatRupiah(nilai) {
 
 console.log(formatRupiah(produkUmkm[0].harga));
 
+// Menentukan status ketersediaan stok
 function statusStok(stok) {
   if (stok <= 0) {
     return { label: "Habis", className: "warning" };
@@ -34,6 +38,7 @@ function statusStok(stok) {
   return { label: "Tersedia", className: "" };
 }
 
+// Membuat tampilan kartu produk dalam bentuk HTML
 function buatKartuProduk(produk) {
   const status = statusStok(produk.stok);
 
@@ -47,6 +52,7 @@ function buatKartuProduk(produk) {
   `;
 }
 
+// Menentukan label berdasarkan kategori produk
 function labelKategori(kategori) {
   switch (kategori) {
     case "Asin":
@@ -58,6 +64,7 @@ function labelKategori(kategori) {
   }
 }
 
+// Membuat elemen kartu produk menggunakan DOM
 function buatElemenProduk(produk) {
   const card = document.createElement("article");
   card.classList.add("product-card");
@@ -85,6 +92,7 @@ function buatElemenProduk(produk) {
 
   card.append(title, category, price, stock);
 
+  // Menambahkan tombol untuk menyembunyikan kartu
   const removeButton = document.createElement("button");
   removeButton.type = "button";
   removeButton.textContent = "Sembunyikan";
@@ -100,6 +108,7 @@ function buatElemenProduk(produk) {
   return card;
 }
 
+// Menampilkan pesan ketika produk tidak ditemukan
 function buatEmptyState(kategori) {
   const empty = document.createElement("p");
   empty.classList.add("empty-state");
@@ -107,6 +116,7 @@ function buatEmptyState(kategori) {
   return empty;
 }
 
+// Mengambil elemen HTML untuk katalog dan filter
 const produkGrid = document.querySelector("#produk-dinamis");
 const produkStatus = document.querySelector("#produk-ringkasan");
 const tombolFilter = document.querySelectorAll("[data-filter]");
@@ -115,6 +125,7 @@ const tombolFilterStok = document.querySelectorAll("[data-stock-filter]");
 let stokAktif = "Semua";
 let kategoriAktif = "Semua";
 
+// Menampilkan produk sesuai kategori dan stok
 function renderProduk(kategoriAktif = "Semua") {
   if (!produkGrid || !produkStatus) {
     console.warn("Target render produk tidak ditemukan.");
@@ -146,8 +157,10 @@ function renderProduk(kategoriAktif = "Semua") {
   });
 }
 
+// Menampilkan produk pertama kali
 renderProduk();
 
+// Mengatur filter kategori
 tombolFilter.forEach((tombol) => {
   tombol.addEventListener("click", (event) => {
     const tombolAktif = event.currentTarget;
@@ -160,6 +173,7 @@ tombolFilter.forEach((tombol) => {
   });
 });
 
+// Mengatur filter berdasarkan stok
 tombolFilterStok.forEach((tombol) => {
   tombol.addEventListener("click", (event) => {
     const tombolAktif = event.currentTarget;
@@ -172,6 +186,7 @@ tombolFilterStok.forEach((tombol) => {
   });
 });
 
+// Menghitung jumlah produk berdasarkan kategori
 function hitungKategori() {
   const ringkasanKategori = {};
 

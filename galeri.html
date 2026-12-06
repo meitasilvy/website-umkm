@@ -1,21 +1,37 @@
-<!Doctype html>
+<!DOCTYPE html>
 <html lang="id">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Galeri Risol Gurih - Website UMKM</title>
-   <link rel="stylesheet" href="css/style.css" />
-<script src="js/app.js" defer></script>
-</head>
+
+    <!-- CSS dan JavaScript -->
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/app.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </head>
 
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
+    <!-- Navigasi utama -->
     <header class="site-header">
       <nav class="nav" aria-label="Navigasi utama">
-        <a class="brand" href="index.html">Risol Gurih</a>
+        <a class="brand" href="index.html">🥟 Risol Gurih</a>
 
-        <ul>
+        <!-- Tombol hamburger -->
+        <button
+          id="menuButton"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-controls="navMenu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <!-- Daftar menu -->
+        <ul id="navMenu">
           <li><a href="index.html">Beranda</a></li>
           <li><a href="tentang.html">Tentang Kami</a></li>
           <li><a href="produk.html">Produk</a></li>
@@ -25,9 +41,11 @@
       </nav>
     </header>
 
+    <!-- Konten utama -->
     <main id="konten" class="page">
       <h1>Galeri Risol Gurih</h1>
 
+      <!-- Foto kegiatan dan produk -->
       <section aria-labelledby="media-title">
         <h2 id="media-title">Media Usaha</h2>
 
@@ -56,6 +74,7 @@
         </div>
       </section>
 
+      <!-- Audio usaha -->
       <section aria-labelledby="audio-title">
         <h2 id="audio-title">Nikmati Momen Bersama Risol Gurih</h2>
 
@@ -73,6 +92,7 @@
       </section>
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer">
       <p>&copy; by Meylicious. Data pada halaman ini bersifat dummy.</p>
     </footer>
